@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="img-src 'self' data: blob: https://*.fbcontent.cn https://*.aliyuncs.com https://storage.googleapis.com; media-src 'self' data: blob: https://*.fbcontent.cn https://*.aliyuncs.com https://storage.googleapis.com;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二次函数配方法交互式教学</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF5600',
+                        secondary: '#FF8941',
+                        background: '#F4F3EC',
+                        textPrimary: '#0C0302',
+                        textSecondary: '#74706E'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        .step-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .step-card.active {
+            border-left-color: #FF5600;
+            background: white;
+            box-shadow: 0 4px 12px rgba(255, 86, 0, 0.15);
+        }
+        
+        .step-card:hover {
+            transform: translateX(4px);
+        }
+        
+        .formula-display {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.25rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #FF8941;
+        }
+        
+        .highlight-term {
+            color: #FF5600;
+            font-weight: bold;
+            padding: 2px 6px;
+            background: rgba(255, 86, 0, 0.1);
+            border-radius: 4px;
+        }
+        
+        .param-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        
+        .param-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF5600;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(255, 86, 0, 0.4);
+        }
+        
+        .param-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF5600;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .graph-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        canvas {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        
+        .error-tip {
+            background: #FEF2F2;
+            border-left: 4px solid #EF4444;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+        
+        .success-tip {
+            background: #F0FDF4;
+            border-left: 4px solid #22C55E;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+    </style>
+<script type="application/json" id="fx-resource-config" data-fx-resource-runtime="2">{"chatId":"A6CE46F2CEAF50B990F20569153DFF58","env":"online","onlineUrl":"https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/document/H4Yb7o22A9oN643vTwtQCA.html"}</script><script async src="https://www.feixianglaoshi.com/resource-runtime/v2.js" data-fx-resource-runtime="2"></script></head>
+<body class="bg-background min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- 标题区域 -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-textPrimary mb-2">二次函数的图象与性质</h1>
+            <p class="text-xl text-textSecondary">配方法：从一般式到顶点式的转化</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+            <!-- 左侧：参数控制 -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- 参数输入卡片 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h2 class="text-xl font-bold text-textPrimary mb-4 flex items-center">
+                        <span class="w-3 h-3 bg-primary rounded-full mr-2"></span>
+                        一般式参数
+                    </h2>
+                    <div class="formula-display mb-4 text-center">
+                        y = ax² + bx + c
+                    </div>
+                    
+                    <!-- 参数 a -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-medium text-textSecondary">参数 a</label>
+                            <span id="aValue" class="bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">1</span>
+                        </div>
+                        <input type="range" id="aSlider" class="param-slider" min="-5" max="5" step="0.5" value="1">
+                        <div class="flex justify-between text-xs text-textSecondary mt-1">
+                            <span>-5</span>
+                            <span>5</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 参数 b -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-medium text-textSecondary">参数 b</label>
+                            <span id="bValue" class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-bold">0</span>
+                        </div>
+                        <input type="range" id="bSlider" class="param-slider" min="-10" max="10" step="1" value="0">
+                        <div class="flex justify-between text-xs text-textSecondary mt-1">
+                            <span>-10</span>
+                            <span>10</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 参数 c -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-medium text-textSecondary">参数 c</label>
+                            <span id="cValue" class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-bold">0</span>
+                        </div>
+                        <input type="range" id="cSlider" class="param-slider" min="-10" max="10" step="1" value="0">
+                        <div class="flex justify-between text-xs text-textSecondary mt-1">
+                            <span>-10</span>
+                            <span>10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 经典示例 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-lg font-bold text-textPrimary mb-4">经典示例</h3>
+                    <div class="space-y-2">
+                        <button onclick="setExample(1, 0, 0)" class="w-full px-4 py-3 bg-background hover:bg-white border border-gray-200 rounded-lg text-left text-sm transition-all">
+                            标准形式：y = x²
+                        </button>
+                        <button onclick="setExample(1, -4, 3)" class="w-full px-4 py-3 bg-background hover:bg-white border border-gray-200 rounded-lg text-left text-sm transition-all">
+                            一般形式：y = x² - 4x + 3
+                        </button>
+                        <button onclick="setExample(2, -8, 6)" class="w-full px-4 py-3 bg-background hover:bg-white border border-gray-200 rounded-lg text-left text-sm transition-all">
+                            含系数：y = 2x² - 8x + 6
+                        </button>
+                        <button onclick="setExample(-1, 2, 3)" class="w-full px-4 py-3 bg-background hover:bg-white border border-gray-200 rounded-lg text-left text-sm transition-all">
+                            开口向下：y = -x² + 2x + 3
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 控制按钮 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <button id="startBtn" onclick="startAnimation()" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-lg transition-all mb-3">
+                        开始演示
+                    </button>
+                    <button onclick="resetAnimation()" class="w-full bg-gray-200 hover:bg-gray-300 text-textPrimary font-bold py-3 px-6 rounded-lg transition-all">
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 中间：配方步骤 -->
+            <div class="lg:col-span-1 space-y-4">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h2 class="text-xl font-bold text-textPrimary mb-4">配方步骤</h2>
+                    
+                    <!-- 步骤1 -->
+                    <div id="step1" class="step-card p-4 rounded-lg mb-3 bg-gray-50">
+                        <div class="flex items-start">
+                            <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-textPrimary mb-2">原始一般式</h4>
+                                <div id="step1Formula" class="formula-display text-center">
+                                    y = x²
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤2 -->
+                    <div id="step2" class="step-card p-4 rounded-lg mb-3 bg-gray-50">
+                        <div class="flex items-start">
+                            <span class="bg-gray-400 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-textPrimary mb-2">提取二次项系数</h4>
+                                <div id="step2Formula" class="formula-display text-center">
+                                    y = a(x² + (b/a)x) + c
+                                </div>
+                                <p class="text-xs text-textSecondary mt-2">⚠️ 注意：只有 a ≠ 1 时才需要提取</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤3 -->
+                    <div id="step3" class="step-card p-4 rounded-lg mb-3 bg-gray-50">
+                        <div class="flex items-start">
+                            <span class="bg-gray-400 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-textPrimary mb-2">配方（加减同一个数）</h4>
+                                <div id="step3Formula" class="formula-display text-center">
+                                    y = a(x² + (b/a)x + □ - □) + c
+                                </div>
+                                <p class="text-xs text-textSecondary mt-2">💡 配方公式：加上 <span class="highlight-term">(b/2a)²</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤4 -->
+                    <div id="step4" class="step-card p-4 rounded-lg mb-3 bg-gray-50">
+                        <div class="flex items-start">
+                            <span class="bg-gray-400 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">4</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-textPrimary mb-2">整理成完全平方式</h4>
+                                <div id="step4Formula" class="formula-display text-center">
+                                    y = a(x + h)² + k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤5 -->
+                    <div id="step5" class="step-card p-4 rounded-lg bg-gray-50">
+                        <div class="flex items-start">
+                            <span class="bg-gray-400 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">5</span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-textPrimary mb-2">最终顶点式</h4>
+                                <div id="step5Formula" class="formula-display text-center bg-green-50 border-green-300">
+                                    y = a(x - h)² + k
+                                </div>
+                                <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                                    <p class="text-sm text-textPrimary"><strong>顶点坐标：</strong><span id="vertexCoord">(0, 0)</span></p>
+                                    <p class="text-sm text-textPrimary mt-1"><strong>对称轴：</strong><span id="axisLine">x = 0</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 常见错误提示 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h3 class="text-lg font-bold text-textPrimary mb-3 flex items-center">
+                        <span class="text-2xl mr-2">⚠️</span>
+                        常见错误
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="error-tip">
+                            <p class="font-bold text-red-600 mb-1">❌ 错误1：忘记提取系数</p>
+                            <p class="text-textSecondary">当 a ≠ 1 时，必须先提取二次项系数</p>
+                        </div>
+                        <div class="error-tip">
+                            <p class="font-bold text-red-600 mb-1">❌ 错误2：配方数值错误</p>
+                            <p class="text-textSecondary">配方时应加上 (b/2a)²，而不是 (b/2)²</p>
+                        </div>
+                        <div class="error-tip">
+                            <p class="font-bold text-red-600 mb-1">❌ 错误3：符号处理错误</p>
+                            <p class="text-textSecondary">顶点式中是 (x - h)，注意负号</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：图象展示 -->
+            <div class="lg:col-span-1">
+                <div class="graph-container sticky top-4">
+                    <h2 class="text-xl font-bold text-textPrimary mb-4">函数图象</h2>
+                    <canvas id="graphCanvas" width="400" height="400"></canvas>
+                    
+                    <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="font-bold text-textPrimary mb-2">图象性质</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>开口方向：</strong><span id="openDirection">向上</span></p>
+                            <p><strong>顶点坐标：</strong><span id="vertexDisplay">(0, 0)</span></p>
+                            <p><strong>对称轴：</strong><span id="axisDisplay">x = 0</span></p>
+                            <p><strong>最值：</strong><span id="extremeValue">最小值 = 0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部提示 -->
+        <div class="mt-8 bg-white rounded-xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-textPrimary mb-3 flex items-center">
+                <span class="text-2xl mr-2">💡</span>
+                学习要点
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 bg-background rounded-lg">
+                    <p class="font-bold text-primary mb-2">🎯 配方法核心</p>
+                    <p class="text-textSecondary">通过"配成完全平方式"将一般式转化为顶点式，直接读出顶点坐标</p>
+                </div>
+                <div class="p-4 bg-background rounded-lg">
+                    <p class="font-bold text-primary mb-2">📐 几何意义</p>
+                    <p class="text-textSecondary">顶点式 y=a(x-h)²+k 中，(h,k) 是抛物线顶点，直观反映图象位置</p>
+                </div>
+                <div class="p-4 bg-background rounded-lg">
+                    <p class="font-bold text-primary mb-2">🔄 实时交互</p>
+                    <p class="text-textSecondary">拖动滑块改变参数，观察配方步骤和图象的同步变化</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // MathJax 配置
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+
+        // 全局变量
+        let a = 1, b = 0, c = 0;
+        let currentStep = 0;
+        let isAnimating = false;
+        const canvas = document.getElementById('graphCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 初始化
+        function init() {
+            updateAll();
+            drawGraph();
+            
+            // 事件监听
+            document.getElementById('aSlider').addEventListener('input', (e) => {
+                a = parseFloat(e.target.value);
+                if (a === 0) a = 0.5;
+                updateAll();
+            });
+            
+            document.getElementById('bSlider').addEventListener('input', (e) => {
+                b = parseFloat(e.target.value);
+                updateAll();
+            });
+            
+            document.getElementById('cSlider').addEventListener('input', (e) => {
+                c = parseFloat(e.target.value);
+                updateAll();
+            });
+        }
+
+        // 更新所有内容
+        function updateAll() {
+            document.getElementById('aValue').textContent = a;
+            document.getElementById('bValue').textContent = b;
+            document.getElementById('cValue').textContent = c;
+            
+            updateFormulas();
+            updateProperties();
+            drawGraph();
+            resetSteps();
+        }
+
+        // 更新公式显示
+        function updateFormulas() {
+            const h = -b / (2 * a);
+            const k = c - (b * b) / (4 * a);
+            
+            // 步骤1：原始式
+            let step1Text = `y = `;
+            if (a === 1) step1Text += `x²`;
+            else if (a === -1) step1Text += `-x²`;
+            else step1Text += `${a}x²`;
+            
+            if (b > 0) step1Text += ` + ${b}x`;
+            else if (b < 0) step1Text += ` - ${Math.abs(b)}x`;
+            
+            if (c > 0) step1Text += ` + ${c}`;
+            else if (c < 0) step1Text += ` - ${Math.abs(c)}`;
+            
+            document.getElementById('step1Formula').textContent = step1Text;
+            
+            // 步骤2：提取系数
+            if (a !== 1) {
+                const bOverA = (b / a).toFixed(2);
+                document.getElementById('step2Formula').textContent = 
+                    `y = ${a}(x² ${b/a >= 0 ? '+' : ''}${bOverA}x) ${c >= 0 ? '+' : ''}${c}`;
+            } else {
+                document.getElementById('step2Formula').textContent = step1Text;
+            }
+            
+            // 步骤3：配方
+            const halfB = (b / (2 * a)).toFixed(2);
+            const halfBSquared = ((b / (2 * a)) ** 2).toFixed(2);
+            document.getElementById('step3Formula').innerHTML = 
+                `y = ${a !== 1 ? a : ''}(x² ${b/a >= 0 ? '+' : ''}${(b/a).toFixed(2)}x + <span class="highlight-term">${halfBSquared}</span> - ${halfBSquared}) ${c >= 0 ? '+' : ''}${c}`;
+            
+            // 步骤4：完全平方
+            document.getElementById('step4Formula').textContent = 
+                `y = ${a !== 1 ? a : ''}(x ${h >= 0 ? '+' : ''}${h.toFixed(2)})² ${k >= 0 ? '+' : ''}${k.toFixed(2)}`;
+            
+            // 步骤5：最终顶点式
+            document.getElementById('step5Formula').textContent = 
+                `y = ${a !== 1 ? a : ''}(x - ${h.toFixed(2)})² ${k >= 0 ? '+' : ''}${k.toFixed(2)}`;
+            
+            document.getElementById('vertexCoord').textContent = `(${h.toFixed(2)}, ${k.toFixed(2)})`;
+            document.getElementById('axisLine').textContent = `x = ${h.toFixed(2)}`;
+        }
+
+        // 更新图象性质
+        function updateProperties() {
+            const h = -b / (2 * a);
+            const k = c - (b * b) / (4 * a);
+            
+            document.getElementById('openDirection').textContent = a > 0 ? '向上' : '向下';
+            document.getElementById('vertexDisplay').textContent = `(${h.toFixed(2)}, ${k.toFixed(2)})`;
+            document.getElementById('axisDisplay').textContent = `x = ${h.toFixed(2)}`;
+            document.getElementById('extremeValue').textContent = 
+                `${a > 0 ? '最小值' : '最大值'} = ${k.toFixed(2)}`;
+        }
+
+        // 绘制图象
+        function drawGraph() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 30;
+            
+            // 绘制坐标轴
+            ctx.strokeStyle = '#9CA3AF';
+            ctx.lineWidth = 1;
+            
+            // x轴
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.stroke();
+            
+            // y轴
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+            
+            // 绘制网格
+            ctx.strokeStyle = '#E5E7EB';
+            ctx.lineWidth = 0.5;
+            for (let i = -10; i <= 10; i++) {
+                if (i === 0) continue;
+                // 垂直线
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.stroke();
+                // 水平线
+                ctx.beginPath();
+                ctx.moveTo(0, centerY - i * scale);
+                ctx.lineTo(canvas.width, centerY - i * scale);
+                ctx.stroke();
+            }
+            
+            // 绘制抛物线
+            ctx.strokeStyle = '#FF5600';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            let firstPoint = true;
+            for (let x = -10; x <= 10; x += 0.1) {
+                const y = a * x * x + b * x + c;
+                const canvasX = centerX + x * scale;
+                const canvasY = centerY - y * scale;
+                
+                if (canvasY >= 0 && canvasY <= canvas.height) {
+                    if (firstPoint) {
+                        ctx.moveTo(canvasX, canvasY);
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(canvasX, canvasY);
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // 绘制顶点
+            const h = -b / (2 * a);
+            const k = c - (b * b) / (4 * a);
+            const vertexX = centerX + h * scale;
+            const vertexY = centerY - k * scale;
+            
+            if (vertexY >= 0 && vertexY <= canvas.height) {
+                ctx.fillStyle = '#FF5600';
+                ctx.beginPath();
+                ctx.arc(vertexX, vertexY, 6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // 顶点标签
+                ctx.fillStyle = '#0C0302';
+                ctx.font = '12px Arial';
+                ctx.fillText(`(${h.toFixed(1)}, ${k.toFixed(1)})`, vertexX + 10, vertexY - 10);
+            }
+            
+            // 绘制对称轴
+            ctx.strokeStyle = '#FF8941';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(vertexX, 0);
+            ctx.lineTo(vertexX, canvas.height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        // 开始动画演示
+        function startAnimation() {
+            if (isAnimating) return;
+            isAnimating = true;
+            currentStep = 0;
+            
+            document.getElementById('startBtn').textContent = '演示中...';
+            document.getElementById('startBtn').disabled = true;
+            
+            animateStep();
+        }
+
+        // 动画步骤
+        function animateStep() {
+            if (currentStep >= 5) {
+                isAnimating = false;
+                document.getElementById('startBtn').textContent = '开始演示';
+                document.getElementById('startBtn').disabled = false;
+                return;
+            }
+            
+            currentStep++;
+            const stepElement = document.getElementById(`step${currentStep}`);
+            
+            // 移除所有active类
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`step${i}`).classList.remove('active');
+            }
+            
+            // 添加当前步骤的active类
+            stepElement.classList.add('active');
+            
+            // 动画效果
+            anime({
+                targets: stepElement,
+                scale: [0.95, 1],
+                opacity: [0.5, 1],
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+            
+            // 继续下一步
+            setTimeout(animateStep, 2000);
+        }
+
+        // 重置步骤
+        function resetSteps() {
+            currentStep = 0;
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`step${i}`).classList.remove('active');
+            }
+            document.getElementById('step1').classList.add('active');
+        }
+
+        // 重置动画
+        function resetAnimation() {
+            isAnimating = false;
+            currentStep = 0;
+            resetSteps();
+            document.getElementById('startBtn').textContent = '开始演示';
+            document.getElementById('startBtn').disabled = false;
+        }
+
+        // 设置示例
+        function setExample(newA, newB, newC) {
+            a = newA;
+            b = newB;
+            c = newC;
+            
+            document.getElementById('aSlider').value = a;
+            document.getElementById('bSlider').value = b;
+            document.getElementById('cSlider').value = c;
+            
+            updateAll();
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
