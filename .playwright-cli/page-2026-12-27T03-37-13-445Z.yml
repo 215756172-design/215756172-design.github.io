@@ -1,0 +1,49 @@
+- generic [ref=f1e2]:
+  - generic:
+    - img "小书童"
+  - generic [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - heading "抛物线寻访 · 互动课件" [level=1] [ref=f1e6]
+      - paragraph [ref=f1e7]: 循着一条抛物线，从喷泉走向星辰大海 · 点亮站点即可进入
+    - generic [ref=f1e8]: 寻访足迹 2 / 9
+  - generic:
+    - generic [ref=f1e20] [cursor=pointer]:
+      - generic [ref=f1e21]: ⛲
+      - generic [ref=f1e22]: 喷泉启程
+    - generic [ref=f1e23] [cursor=pointer]:
+      - generic [ref=f1e24]: ⛩️
+      - generic [ref=f1e25]: 旧知牌坊
+    - generic [ref=f1e26] [cursor=pointer]:
+      - generic [ref=f1e27]: 📜
+      - generic [ref=f1e28]: 配方云梯
+    - generic [ref=f1e29]:
+      - generic [ref=f1e30]: 🪨
+      - generic [ref=f1e31]: 顶点石碑
+    - generic [ref=f1e32]:
+      - generic [ref=f1e33]: 🔺
+      - generic [ref=f1e34]: 对称之桥
+    - generic [ref=f1e35]:
+      - generic [ref=f1e36]: 🖼️
+      - generic [ref=f1e37]: 性质画廊
+    - generic [ref=f1e38]:
+      - generic [ref=f1e39]: ⛲
+      - generic [ref=f1e40]: 归泉试剑
+    - generic [ref=f1e41]:
+      - generic [ref=f1e42]: 📝
+      - generic [ref=f1e43]: 课堂总结
+    - generic [ref=f1e44]:
+      - generic [ref=f1e45]: 📡
+      - generic [ref=f1e46]: 天眼升华
+  - generic:
+    - generic:
+      - generic:
+        - heading [level=2]
+      - generic: ✕
+    - generic:
+      - button "继续寻访 →"
+  - generic [ref=f1e47]:
+    - generic [ref=f1e48]: 一场寻找抛物线的旅程
+    - heading "二次函数的图象和性质寻访地图" [level=1] [ref=f1e49]
+    - img "小书童" [ref=f1e51]
+    - button "开启寻访之旅" [ref=f1e54] [cursor=pointer]
+    - generic [ref=f1e55]: 建议使用电脑或平板 · 小书童会陪你一路前行

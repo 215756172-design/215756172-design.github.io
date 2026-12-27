@@ -1,0 +1,51 @@
+- generic [ref=e2]:
+  - generic:
+    - img "小书童"
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "抛物线寻访 · 互动课件" [level=1] [ref=e6]
+      - paragraph [ref=e7]: 循着一条抛物线，从喷泉走向星辰大海 · 点亮站点即可进入
+    - generic [ref=e8]: 寻访足迹 0 / 9
+  - generic:
+    - generic [ref=e65] [cursor=pointer]:
+      - generic [ref=e66]: ⛲
+      - generic [ref=e67]: 喷泉启程
+    - generic [ref=e68]:
+      - generic [ref=e69]: ⛩️
+      - generic [ref=e70]: 旧知牌坊
+    - generic [ref=e71]:
+      - generic [ref=e72]: 📜
+      - generic [ref=e73]: 配方云梯
+    - generic [ref=e74]:
+      - generic [ref=e75]: 🪨
+      - generic [ref=e76]: 顶点石碑
+    - generic [ref=e77]:
+      - generic [ref=e78]: 🔺
+      - generic [ref=e79]: 对称之桥
+    - generic [ref=e80]:
+      - generic [ref=e81]: 🖼️
+      - generic [ref=e82]: 性质画廊
+    - generic [ref=e83]:
+      - generic [ref=e84]: ⛲
+      - generic [ref=e85]: 归泉试剑
+    - generic [ref=e86]:
+      - generic [ref=e87]: 📝
+      - generic [ref=e88]: 课堂总结
+    - generic [ref=e89]:
+      - generic [ref=e90]: 📡
+      - generic [ref=e91]: 天眼升华
+  - generic:
+    - generic:
+      - generic:
+        - heading [level=2]
+      - generic: ✕
+    - generic:
+      - button "继续寻访 →"
+  - generic:
+    - generic: 一场寻找抛物线的旅程
+    - heading "二次函数的图象和性质寻访地图" [level=1]
+    - generic:
+      - img "小书童"
+      - generic: 欢迎来到二次函数的图象和性质寻访，开始你的探索之旅吧！
+    - button "开启寻访之旅" [active]
+    - generic: 建议使用电脑或平板 · 小书童会陪你一路前行

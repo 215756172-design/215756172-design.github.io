@@ -73,28 +73,22 @@ video{width:100%;border-radius:10px;background:#000;margin:6px 0 4px}
 .video-full.vfs-on .vfs-btn{top:18px;right:18px}
 body.vfs-lock{overflow:hidden}
 
-/* PPT原生步骤播放器 */
-.deck{width:100%;border-radius:10px;overflow:hidden;background:#f4f7fb;border:1px solid #d9cdb2}
-.deck-screen{width:100%;aspect-ratio:16/9;background:#eef2f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+
+/* PPT步骤播放器（统一版式） */
+.deck{width:100%;border:1.5px solid #d9cdb2;border-radius:12px;overflow:hidden;background:#f4f7fb;box-shadow:0 6px 18px rgba(60,45,10,.08)}
+.deck-screen{width:100%;aspect-ratio:16/9;background:#131c28;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .deck-screen img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
-.deck-screen img.pop{animation:popIn .35s ease}
-@keyframes popIn{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
-.deck-ctrl{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px;background:#fff;border-top:1px solid #e5d9bd}
-.deck-ctrl button{padding:6px 16px;border:1px solid #1f5fa8;background:#1f5fa8;color:#fff;border-radius:7px;cursor:pointer;font-size:12.5px}
-.deck-ctrl button:disabled{background:#fff;color:#aaa;border-color:#ccc;cursor:not-allowed}
-.deck-page{font-size:13px;color:#8a5a12;font-weight:700;min-width:74px;text-align:center}
-.deck-ctrl .cap{font-size:11px;color:#9a8a68;margin-left:auto}
-/* PPT播放器：像放映一样一页页翻 */
-.deck{width:100%;border:2px solid #d9cdb2;border-radius:10px;overflow:hidden;background:#f4f7fb}
-.deck-screen{width:100%;aspect-ratio:16/9;background:#eef2f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.deck-screen img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
-.deck-screen img.flip{animation:flipIn .42s ease}
+.deck-screen img.pop{animation:flipIn .42s ease}
 @keyframes flipIn{from{opacity:0;transform:translateX(36px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
-.deck-ctrl{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px;background:#fff;border-top:1px solid #e5d9bd}
-.deck-ctrl button{padding:6px 16px;border:1px solid #1f5fa8;background:#fff;color:#1f5fa8;border-radius:7px;cursor:pointer;font-size:12.5px}
-.deck-ctrl button:hover{background:#eaf3fa}
+.deck-ctrl{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px;background:#fffdf6;border-top:1px solid #e5d9bd}
+.deck-ctrl button{padding:7px 18px;border:1px solid #1f5fa8;background:#fff;color:#1f5fa8;border-radius:8px;cursor:pointer;font-size:12.5px;transition:.2s}
+.deck-ctrl button:hover:not(:disabled){background:#1f5fa8;color:#fff}
 .deck-ctrl button:disabled{opacity:.4;cursor:not-allowed}
-.deck-page{font-size:13px;color:#8a5a12;font-weight:700;min-width:52px;text-align:center}
+.deck-page{font-size:13px;color:#8a5a12;font-weight:700;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-ppt{font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;letter-spacing:.5px;white-space:nowrap}
+.tag-p9{background:#eaf3fa;color:#1f4e79;border:1px solid #b9d2ea}
+.tag-p10{background:#fff4d6;color:#8a5a12;border:1px solid #e0b64a}
 .deck-ctrl .cap{font-size:11px;color:#9a8a68;margin-left:auto}
 /* PPT画面：可切换多帧，带淡入动画 */
 .ppt-frame{position:relative;width:100%;border:2px solid #d9cdb2;border-radius:10px;overflow:hidden;background:#f4f7fb;aspect-ratio:16/9}
@@ -151,6 +145,21 @@ table.soft td.key{background:#fff4d6;color:#c0392b;font-weight:700}
 #toast{position:absolute;top:90px;left:50%;transform:translateX(-50%) translateY(-12px);background:rgba(20,40,65,.92);color:#ffd166;padding:10px 22px;border-radius:20px;font-size:13px;z-index:80;opacity:0;transition:.3s;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:720px){.title-block h1{font-size:14px}.spot .ring{width:42px;height:42px;font-size:15px}.spot .name{font-size:10px}#panel{width:96vw;max-height:92vh}.p-body{padding:12px 16px}.p-head,.p-foot{padding-left:16px;padding-right:16px}}
+
+/* 细节统一与精致化 */
+.task h3{padding-left:12px;position:relative}
+.task h3::before{content:'';position:absolute;left:0;top:3px;width:4px;height:14px;border-radius:2px;background:#c9a227}
+.story{border-radius:0 12px 12px 0;box-shadow:0 2px 8px rgba(60,45,10,.05)}
+.task{box-shadow:0 2px 8px rgba(60,45,10,.04)}
+.p-body::-webkit-scrollbar{width:9px}
+.p-body::-webkit-scrollbar-thumb{background:#d8c9a3;border-radius:8px;border:2px solid #fffdf6}
+.p-body::-webkit-scrollbar-track{background:transparent}
+.reveal-btn,.chk button{transition:.2s}
+.reveal-btn:hover{transform:translateY(-1px)}
+.next-btn{border-radius:12px;transition:.2s}
+.next-btn:hover{transform:translateY(-1px)}
+table.soft th{letter-spacing:.5px}
+.deck{scroll-margin-top:10px}
 </style>
 </head>
 <body>
@@ -205,7 +214,7 @@ const S=[
  {x:32,y:76,icon:'📜',name:'配方云梯',title:'第三站 · 配方云梯',
   story:'石阶上刻着三个字：<em>提、配、化</em>。看课件里怎样一步步把一个看似复杂的式子，化成一眼能读的顶点式。',
   body:`<div class="task"><h3>课件演示 · 像放映一样一页页翻</h3>
-   <div class="deck" id="deck3"><div class="deck-screen"><img src="assets/steps_final/deck3_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck3_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_06.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_07.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_08.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck3_09.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck3',-1)">← 上一步</button><span class="deck-page">1 / 9</span><button onclick="deckGo('deck3',1)">下一步 →</button><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck3"><div class="deck-screen"><img data-ppt="课件第9页" src="assets/steps_final/deck3_01.jpg" onclick="zoom(this)" style="display:block"><img data-ppt="课件第9页" src="assets/steps_final/deck3_02.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_03.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_04.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_05.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_06.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_07.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_08.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_09.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_10.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_11.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_12.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_13.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_14.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_15.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_16.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_17.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_18.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_19.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_20.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_21.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_22.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_23.jpg" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck3',-1)">← 上一步</button><span class="deck-page">1 / 23</span><button onclick="deckGo('deck3',1)">下一步 →</button><span class="deck-ppt tag-p9">课件第9页</span><span class="cap">点画面可放大</span></div></div>
    <div class="task"><h3>试一试：填出顶点式中的数</h3>
     <div class="chk"><span>y=x²−2x+1=(x−</span><input type="text" id="q1"><span>)²，顶点横坐标</span><input type="text" id="q2"><button onclick="chk1()">验证</button><span class="fb" id="f1"></span></div>
     <div class="chk"><span>y=2x²−4x+6=2(x−</span><input type="text" id="q3"><span>)²+</span><input type="text" id="q4"><button onclick="chk2()">验证</button><span class="fb" id="f2"></span></div></div>`,
@@ -314,7 +323,7 @@ function open(i){
 }
 
 // ===== PPT播放器：每站的图片序列，像放映一样翻页 =====
-const DECKS={"deck3": ["deck3_01.jpg", "deck3_02.jpg", "deck3_03.jpg", "deck3_04.jpg", "deck3_05.jpg", "deck3_06.jpg", "deck3_07.jpg", "deck3_08.jpg", "deck3_09.jpg"], "deck4": ["deck4_01.jpg", "deck4_02.jpg", "deck4_03.jpg", "deck4_04.jpg", "deck4_05.jpg", "deck4_06.jpg", "deck4_07.jpg"], "deck5": ["deck5_01.jpg", "deck5_02.jpg", "deck5_03.jpg", "deck5_04.jpg"], "deck6": ["deck6_01.jpg", "deck6_02.jpg", "deck6_03.jpg", "deck6_04.jpg", "deck6_05.jpg", "deck6_06.jpg"], "deck7": ["deck7_01.jpg", "deck7_02.jpg"], "deck8": ["deck8_01.jpg", "deck8_02.jpg", "deck8_03.jpg", "deck8_04.jpg", "deck8_05.jpg"]};
+const DECKS={"deck3": ["deck3_01.jpg", "deck3_02.jpg", "deck3_03.jpg", "deck3_04.jpg", "deck3_05.jpg", "deck3_06.jpg", "deck3_07.jpg", "deck3_08.jpg", "deck3_09.jpg", "deck3_10.jpg", "deck3_11.jpg", "deck3_12.jpg", "deck3_13.jpg", "deck3_14.jpg", "deck3_15.jpg", "deck3_16.jpg", "deck3_17.jpg", "deck3_18.jpg", "deck3_19.jpg", "deck3_20.jpg", "deck3_21.jpg", "deck3_22.jpg", "deck3_23.jpg"], "deck4": ["deck4_01.jpg", "deck4_02.jpg", "deck4_03.jpg", "deck4_04.jpg", "deck4_05.jpg", "deck4_06.jpg", "deck4_07.jpg"], "deck5": ["deck5_01.jpg", "deck5_02.jpg", "deck5_03.jpg", "deck5_04.jpg"], "deck6": ["deck6_01.jpg", "deck6_02.jpg", "deck6_03.jpg", "deck6_04.jpg", "deck6_05.jpg", "deck6_06.jpg"], "deck7": ["deck7_01.jpg", "deck7_02.jpg"], "deck8": ["deck8_01.jpg", "deck8_02.jpg", "deck8_03.jpg", "deck8_04.jpg", "deck8_05.jpg"]};
 const deckIdx={};
 function initDecks(){for(const k in DECKS) deckIdx[k]=0;}
 function deckGo(id,delta){
@@ -324,6 +333,10 @@ function deckGo(id,delta){
  const imgs=deck.querySelectorAll('.deck-screen img');
  imgs.forEach((im,k)=>{im.style.display=(k===i?'block':'none');im.classList.remove('pop');if(k===i){void im.offsetWidth;im.classList.add('pop')}});
  deck.querySelector('.deck-page').textContent=(i+1)+' / '+arr.length;
+ const pptTag=deck.querySelector('.deck-ppt');
+ if(pptTag){const pg=(imgs[i]&&imgs[i].dataset.ppt)||'';
+  if(pg){pptTag.textContent=pg;pptTag.style.display='';pptTag.classList.toggle('tag-p10',pg.indexOf('10')>=0);pptTag.classList.toggle('tag-p9',pg.indexOf('10')<0);}
+  else{pptTag.style.display='none';}}
  const btns=deck.querySelectorAll('.deck-ctrl button');
  btns[0].disabled=(i===0); btns[1].disabled=(i===arr.length-1);
 }
