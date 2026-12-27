@@ -197,6 +197,16 @@ table.soft th{letter-spacing:.5px}
   <div class="p-foot"><div class="hintline" id="phint"></div><button class="next-btn" id="pnext">继续寻访 →</button></div>
 </div>
 <div id="lightbox"><div class="lbclose" onclick="document.getElementById('lightbox').classList.remove('show')">✕</div><img id="lbimg" src="" alt="放大"></div>
+<div id="toolModal" onclick="if(event.target===this)closeTool()" style="position:fixed;inset:0;z-index:95;background:rgba(8,16,30,.74);display:none;align-items:center;justify-content:center;">
+  <div style="width:min(1100px,94vw);height:min(88vh,900px);background:#fffdf7;border:2px solid #c9a227;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.65);">
+    <div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:linear-gradient(160deg,#1e293b,#0f172a);flex:0 0 auto;">
+      <button onclick="closeTool()" style="padding:9px 18px;background:#ea580c;color:#fff;font-size:15px;font-weight:700;border:none;border-radius:9999px;cursor:pointer;box-shadow:0 4px 12px rgba(234,88,12,.45);white-space:nowrap;">⟵ 返回对称之桥</button>
+      <span style="color:#ffd166;font-weight:700;font-size:15px;white-space:nowrap;">自制描点画图工具 · 配方法</span>
+      <button onclick="closeTool()" title="关闭" style="margin-left:auto;width:36px;height:36px;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:10px;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <iframe id="toolFrame" src="about:blank" title="自制描点画图工具" style="flex:1;border:0;width:100%;background:#fff;"></iframe>
+  </div>
+</div>
 <div id="toast"></div>
 <div id="intro">
   <div class="badge">一场寻找抛物线的旅程</div>
@@ -255,7 +265,7 @@ const S=[
    <div class="deck" id="deck5"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_01.jpg" onclick="zoom(this)" style="display:block"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_02.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_03.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_04.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_05.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_06.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_07.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_08.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_09.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第12页" alt="动画步骤" src="assets/steps_final/deck5_10.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_11.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_12.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_13.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_14.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_15.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_16.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_17.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_18.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_19.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第13页" alt="动画步骤" src="assets/steps_final/deck5_20.jpg" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck5',-1)">← 上一步</button><span class="deck-page">1 / 20</span><button onclick="deckGo('deck5',1)">下一步 →</button><button onclick="deckFsToggle('deck5')">⛶ 全屏</button><span class="deck-ppt tag-p10">课件第12页</span><span class="cap">点画面可放大</span></div></div>
    <div class="task"><h3>对称性列表（对称轴 x=6）</h3>
     <button class="reveal-btn" onclick="rv(this)">补全 y 值</button><div class="answer"><table class="soft"><tr><th>x</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><th>y</th><td>7.5</td><td>5</td><td>3.5</td><td class="key">3</td><td>3.5</td><td>5</td><td>7.5</td></tr></table>关于 x=6 对称，<b>算一半即可</b>。</div></div>
-   <div class="task"><a class="tool-btn" href="配套工具-描点画图.html" target="_blank">打开自制描点画图工具 ↗</a></div>`,
+   <div class="task"><a class="tool-btn" href="配套工具-描点画图.html" onclick="openTool();return false">打开自制描点画图工具 ↗</a></div>`,
   hint:'利用对称性取点，计算量减半。',next:'走进性质画廊 →'},
 
  {x:72,y:64,icon:'🖼️',name:'性质画廊',title:'第六站 · 性质画廊',
@@ -504,7 +514,17 @@ document.getElementById('go').onclick=()=>{document.getElementById('intro').clas
 document.getElementById('pclose').onclick=()=>document.getElementById('panel').classList.remove('show');
 document.getElementById('lightbox').onclick=()=>document.getElementById('lightbox').classList.remove('show');
 document.getElementById('again').onclick=()=>{done=[];cur=0;lsSet('mapDone2','[]');document.getElementById('finale').classList.remove('show');hero.style.display='none';render();toast('重新出发！')};
-document.onkeydown=e=>{if(e.key==='Escape'){document.getElementById('panel').classList.remove('show');document.getElementById('lightbox').classList.remove('show')}};
+document.onkeydown=e=>{if(e.key==='Escape'){document.getElementById('panel').classList.remove('show');document.getElementById('lightbox').classList.remove('show');closeTool();}};
+// 画图工具：像站点面板一样在当前页弹出，不跳转新页面，返回后站点进度原样保留
+function openTool(){
+  var f=document.getElementById('toolFrame');
+  if(!f.getAttribute('data-loaded')){f.src='配套工具-描点画图.html';f.setAttribute('data-loaded','1');}
+  document.getElementById('toolModal').style.display='flex';
+}
+function closeTool(){
+  var m=document.getElementById('toolModal');
+  if(m.style.display==='flex')m.style.display='none';
+}
 render();
 // 支持 index.html?station=N / #station=N：直接进入第 N 站（从画图工具等页面返回时使用）
 (function(){

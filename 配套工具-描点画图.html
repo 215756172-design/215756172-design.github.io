@@ -132,6 +132,10 @@
         ⟵ 返回对称之桥
     </a>
     <script>
+    // 嵌入主站面板时隐藏自带返回按钮（返回由主站面板顶栏负责），独立打开时保留
+    (function(){
+        try{ if(window.self!==window.top){ var b=document.getElementById('backBtn'); if(b)b.style.display='none'; } }catch(err){}
+    })();
     function goBackToMap(e){
         var fallback=function(){ location.href='index.html?station=4'; };
         try{
