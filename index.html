@@ -77,7 +77,7 @@ body.vfs-lock{overflow:hidden}
 
 /* PPT步骤播放器（统一版式） */
 .deck{width:100%;border:1.5px solid #d9cdb2;border-radius:12px;overflow:hidden;background:#f4f7fb;box-shadow:0 6px 18px rgba(60,45,10,.08)}
-.deck-screen{width:100%;aspect-ratio:16/9;background:#131c28;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.deck-screen{width:100%;aspect-ratio:16/9;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .deck-screen img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
 .deck-screen{position:relative}
 .deck-hi{position:absolute;border:2.5px solid #ffd166;border-radius:10px;box-shadow:0 0 0 6px rgba(255,209,102,.16),inset 0 0 26px rgba(255,209,102,.10);pointer-events:none;display:none;z-index:3}
@@ -153,9 +153,9 @@ table.soft td.key{background:#fff4d6;color:#c0392b;font-weight:700}
 
 
 /* 步骤播放器全屏 */
-.deck.deck-fs{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;border-radius:0;border:none;display:flex;flex-direction:column;background:#0b1220}
+.deck.deck-fs{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;border-radius:0;border:none;display:flex;flex-direction:column;background:#ffffff}
 .deck.deck-fs .deck-screen{flex:1;aspect-ratio:auto;height:auto}
-.deck.deck-fs-native{width:100%;height:100%;display:flex;flex-direction:column;background:#0b1220;border:none;border-radius:0}
+.deck.deck-fs-native{width:100%;height:100%;display:flex;flex-direction:column;background:#ffffff;border:none;border-radius:0}
 .deck.deck-fs-native .deck-screen{flex:1;aspect-ratio:auto;height:auto}
 .deck.deck-fs .deck-ctrl,.deck.deck-fs-native .deck-ctrl{padding:13px;background:#0f1a28;border-top:1px solid rgba(255,209,102,.25)}
 .deck.deck-fs .deck-ctrl button,.deck.deck-fs-native .deck-ctrl button{border-color:#ffd166;background:transparent;color:#ffd166}
@@ -331,6 +331,7 @@ function open(i){
  document.getElementById('pno').textContent='寻访第 '+(i+1)+' / '+S.length+' 站';
  document.getElementById('ptitle').textContent=s.title;
  document.getElementById('pbody').innerHTML=(s.story?'<div class="story">'+s.story+'</div>':'')+s.body;
+ (function(){var ds=document.querySelectorAll('#pbody .deck');for(var di=0;di<ds.length;di++)deckWarm(ds[di].id);})();
  document.getElementById('phint').textContent=s.hint;
  document.getElementById('pnext').textContent=s.next;
  document.getElementById('pnext').onclick=()=>{
@@ -352,23 +353,36 @@ function initDecks(){for(const k in DECKS) deckIdx[k]=0;}
 // 各步骤新增内容区域（百分比），用于金色高亮圈提示
 const DECK_HI = { "deck3": [null, [6.1, 31.9, 60.9, 15.0], [54.8, 43.3, 40.9, 49.3], [27.3, 23.1, 17.3, 13.3], [46.7, 23.1, 21.6, 12.8], [69.8, 22.9, 17.2, 14.2], [50.5, 17.5, 10.3, 8.5], [11.7, 49.7, 40.3, 29.6], [40.5, 61.9, 6.6, 7.6], [14.8, 80.8, 23.4, 7.2], [34.8, 69.6, 5.9, 7.4], [45.4, 69.6, 4.8, 7.4], null, [15.5, 20.8, 23.9, 16.0], [14.8, 34.2, 25.6, 15.0], [53.6, 40.8, 38.4, 9.4], [14.2, 47.4, 36.6, 16.2], [53.6, 52.1, 44.1, 10.4], [14.8, 63.1, 22.3, 14.0], [53.6, 65.3, 32.2, 9.4], [3.0, 26.4, 11.6, 8.3], [1.7, 80.8, 97.2, 13.9], [50.5, 5.1, 37.2, 36.4]] };
 
+function deckWarm(id){
+ const deck=document.getElementById(id); if(!deck) return;
+ deck.querySelectorAll('.deck-screen img').forEach(function(im){
+  if(im.decode){ try{ var q=im.decode(); if(q&&q.catch) q.catch(function(){}); }catch(e){} }
+ });
+}
 function deckGo(id,delta){
  const arr=DECKS[id]; if(!arr) return;
  let i=deckIdx[id]||0; i=Math.max(0,Math.min(arr.length-1,i+delta)); deckIdx[id]=i;
  const deck=document.getElementById(id); if(!deck) return;
  const imgs=deck.querySelectorAll('.deck-screen img');
- imgs.forEach((im,k)=>{im.style.display=(k===i?'block':'none')});
- const hi=deck.querySelector('.deck-hi');
- if(hi){const r=(DECK_HI[id]||[])[i];
-  if(r){hi.style.left=r[0]+'%';hi.style.top=r[1]+'%';hi.style.width=r[2]+'%';hi.style.height=r[3]+'%';hi.style.display='block';hi.classList.remove('on');void hi.offsetWidth;hi.classList.add('on');}
-  else{hi.style.display='none';hi.classList.remove('on');}}
- deck.querySelector('.deck-page').textContent=(i+1)+' / '+arr.length;
- const pptTag=deck.querySelector('.deck-ppt');
- if(pptTag){const pg=(imgs[i]&&imgs[i].dataset.ppt)||'';
-  if(pg){pptTag.textContent=pg;pptTag.style.display='';pptTag.classList.toggle('tag-p10',pg.indexOf('10')>=0);pptTag.classList.toggle('tag-p9',pg.indexOf('10')<0);}
-  else{pptTag.style.display='none';}}
- const btns=deck.querySelectorAll('.deck-ctrl button');
- btns[0].disabled=(i===0); btns[1].disabled=(i===arr.length-1);
+ deckWarm(id);
+ const doSwap=function(){
+  if(deckIdx[id]!==i) return;
+  imgs.forEach(function(x,k){x.style.display=(k===i?'block':'none')});
+  const hi=deck.querySelector('.deck-hi');
+  if(hi){const r=(DECK_HI[id]||[])[i];
+   if(r){hi.style.left=r[0]+'%';hi.style.top=r[1]+'%';hi.style.width=r[2]+'%';hi.style.height=r[3]+'%';hi.style.display='block';hi.classList.remove('on');void hi.offsetWidth;hi.classList.add('on');}
+   else{hi.style.display='none';hi.classList.remove('on');}}
+  deck.querySelector('.deck-page').textContent=(i+1)+' / '+arr.length;
+  const pptTag=deck.querySelector('.deck-ppt');
+  if(pptTag){const pg=(imgs[i]&&imgs[i].dataset.ppt)||'';
+   if(pg){pptTag.textContent=pg;pptTag.style.display='';pptTag.classList.toggle('tag-p10',pg.indexOf('10')>=0);pptTag.classList.toggle('tag-p9',pg.indexOf('10')<0);}
+   else{pptTag.style.display='none';}}
+  const btns=deck.querySelectorAll('.deck-ctrl button');
+  btns[0].disabled=(i===0); btns[1].disabled=(i===arr.length-1);
+ };
+ const target=imgs[i];
+ if(target&&target.decode&&!target.complete){ target.decode().then(doSwap).catch(doSwap); }
+ else{ doSwap(); }
 }
 initDecks();
 // 自定义视频全屏切换
