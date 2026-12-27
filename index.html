@@ -80,6 +80,7 @@ body.vfs-lock{overflow:hidden}
 .deck-screen{width:100%;aspect-ratio:16/9;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .deck-screen img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
 .deck-screen{position:relative}
+.deck-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#8a7a55;background:#fffdf6;border:1px solid #e5d9bd;padding:6px 14px;border-radius:14px;z-index:2;white-space:nowrap}
 .deck-hi{position:absolute;border:2.5px solid #ffd166;border-radius:10px;box-shadow:0 0 0 6px rgba(255,209,102,.16),inset 0 0 26px rgba(255,209,102,.10);pointer-events:none;display:none;z-index:3}
 .deck-hi.on{animation:hiFade 1.5s ease forwards}
 @keyframes hiFade{0%{opacity:0}15%{opacity:1}68%{opacity:1}100%{opacity:0}}
@@ -234,7 +235,7 @@ const S=[
  {x:32,y:76,icon:'📜',name:'配方云梯',title:'第三站 · 配方云梯',
   story:'石阶上刻着三个字：<em>提、配、化</em>。看课件里怎样一步步把一个看似复杂的式子，化成一眼能读的顶点式。',
   body:`<div class="task"><h3>课件演示 · 像放映一样一页页翻</h3>
-   <div class="deck" id="deck3"><div class="deck-screen"><div class="deck-hi" style="display:none"></div><img data-ppt="课件第9页" src="assets/steps_final/deck3_01.jpg" onclick="zoom(this)" style="display:block"><img data-ppt="课件第9页" src="assets/steps_final/deck3_02.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_03.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_04.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_05.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_06.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_07.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_08.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_09.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_10.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_11.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_12.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_13.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_14.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_15.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_16.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_17.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_18.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_19.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_20.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_21.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_22.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_23.jpg" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck3',-1)">← 上一步</button><span class="deck-page">1 / 23</span><button onclick="deckGo('deck3',1)">下一步 →</button><button onclick="deckFsToggle('deck3')">⛶ 全屏</button><span class="deck-ppt tag-p9">课件第9页</span><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck3"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><div class="deck-hi" style="display:none"></div><img data-ppt="课件第9页" src="assets/steps_final/deck3_01.jpg" onclick="zoom(this)" style="display:block"><img data-ppt="课件第9页" src="assets/steps_final/deck3_02.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_03.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_04.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_05.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_06.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_07.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_08.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_09.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_10.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_11.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第9页" src="assets/steps_final/deck3_12.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_13.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_14.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_15.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_16.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_17.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_18.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_19.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_20.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_21.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_22.jpg" onclick="zoom(this)" style="display:none"><img data-ppt="课件第10页" src="assets/steps_final/deck3_23.jpg" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck3',-1)">← 上一步</button><span class="deck-page">1 / 23</span><button onclick="deckGo('deck3',1)">下一步 →</button><button onclick="deckFsToggle('deck3')">⛶ 全屏</button><span class="deck-ppt tag-p9">课件第9页</span><span class="cap">点画面可放大</span></div></div>
    <div class="task"><h3>试一试：填出顶点式中的数</h3>
     <div class="chk"><span>y=x²−2x+1=(x−</span><input type="text" id="q1"><span>)²，顶点横坐标</span><input type="text" id="q2"><button onclick="chk1()">验证</button><span class="fb" id="f1"></span></div>
     <div class="chk"><span>y=2x²−4x+6=2(x−</span><input type="text" id="q3"><span>)²+</span><input type="text" id="q4"><button onclick="chk2()">验证</button><span class="fb" id="f2"></span></div></div>`,
@@ -243,7 +244,7 @@ const S=[
  {x:45,y:70,icon:'🪨',name:'顶点石碑',title:'第四站 · 顶点石碑',
   story:'石碑上刻着通式的推导。<em>“把具体的数拿掉，只留字母。”</em>一般式，同样配成了顶点式——顶点公式由此而来。',
   body:`<div class="task"><h3>课件演示 · 像放映一样一页页翻</h3>
-   <div class="deck" id="deck4"><div class="deck-screen"><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck4_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck4_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_06.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_07.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck4',-1)">← 上一步</button><span class="deck-page">1 / 7</span><button onclick="deckGo('deck4',1)">下一步 →</button><button onclick="deckFsToggle('deck4')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck4"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck4_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck4_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_06.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck4_07.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck4',-1)">← 上一步</button><span class="deck-page">1 / 7</span><button onclick="deckGo('deck4',1)">下一步 →</button><button onclick="deckFsToggle('deck4')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
    <div class="task"><p class="formula">对称轴 x = −b/2a　顶点 (−b/2a, (4ac−b²)/4a)</p>
     <button class="reveal-btn" onclick="rv(this)">用教材例题验证</button><div class="answer">y=½x²−6x+21=½(x−6)²+3，对称轴 x=6，顶点 (6,3)；由 y=½x² 右移 6、上移 3 得到。</div></div>`,
   hint:'对称轴 x = −b/2a，顶点在对称轴上。',next:'跨过对称之桥 →'},
@@ -251,7 +252,7 @@ const S=[
  {x:57,y:68,icon:'🔺',name:'对称之桥',title:'第五站 · 对称之桥',
   story:'水面浮起一座由光点搭成的桥。<em>“利用对称性列表，算一半就够。”</em>看课件怎样列表、描点、连线，把一条抛物线画出来。',
   body:`<div class="task"><h3>课件演示 · 像放映一样一页页翻</h3>
-   <div class="deck" id="deck5"><div class="deck-screen"><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck5_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck5_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck5_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck5_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck5',-1)">← 上一步</button><span class="deck-page">1 / 4</span><button onclick="deckGo('deck5',1)">下一步 →</button><button onclick="deckFsToggle('deck5')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck5"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck5_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck5_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck5_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck5_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck5',-1)">← 上一步</button><span class="deck-page">1 / 4</span><button onclick="deckGo('deck5',1)">下一步 →</button><button onclick="deckFsToggle('deck5')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
    <div class="task"><h3>对称性列表（对称轴 x=6）</h3>
     <button class="reveal-btn" onclick="rv(this)">补全 y 值</button><div class="answer"><table class="soft"><tr><th>x</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><th>y</th><td>7.5</td><td>5</td><td>3.5</td><td class="key">3</td><td>3.5</td><td>5</td><td>7.5</td></tr></table>关于 x=6 对称，<b>算一半即可</b>。</div></div>
    <div class="task"><a class="tool-btn" href="配套工具-描点画图.html" target="_blank">打开自制描点画图工具 ↗</a></div>`,
@@ -260,14 +261,14 @@ const S=[
  {x:72,y:64,icon:'🖼️',name:'性质画廊',title:'第六站 · 性质画廊',
   story:'画廊里挂着两条方向相反的抛物线。<em>“现在看图象说话。”</em>增减性和最值，就写在曲线的走向里。',
   body:`<div class="task"><h3>课件演示 · 像放映一样一页页翻</h3>
-   <div class="deck" id="deck6"><div class="deck-screen"><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck6_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck6_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_06.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck6',-1)">← 上一步</button><span class="deck-page">1 / 6</span><button onclick="deckGo('deck6',1)">下一步 →</button><button onclick="deckFsToggle('deck6')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck6"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck6_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck6_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck6_06.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck6',-1)">← 上一步</button><span class="deck-page">1 / 6</span><button onclick="deckGo('deck6',1)">下一步 →</button><button onclick="deckFsToggle('deck6')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
    <div class="task"><button class="reveal-btn" onclick="rv(this)">归纳一般规律</button><div class="answer"><b>a&gt;0</b>：左减右增，顶点最低，取最小值；<b>a&lt;0</b>：左增右减，顶点最高，取最大值。对称轴都是 x=−b/2a。</div></div>`,
   hint:'a 定方向，对称轴仍是 x=−b/2a。',next:'回到喷泉验证 →'},
 
  {x:89,y:68,icon:'⛲',name:'归泉试剑',title:'第七站 · 归泉试剑',
   story:'又见喷泉。开头那两个把全班问住的问题，现在轮到你自己来答。',
   body:`<div class="task"><h3>课件演示</h3>
-   <div class="deck" id="deck7"><div class="deck-screen"><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck7_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck7_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck7',-1)">← 上一步</button><span class="deck-page">1 / 2</span><button onclick="deckGo('deck7',1)">下一步 →</button><button onclick="deckFsToggle('deck7')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck7"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck7_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck7_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck7',-1)">← 上一步</button><span class="deck-page">1 / 2</span><button onclick="deckGo('deck7',1)">下一步 →</button><button onclick="deckFsToggle('deck7')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
    <div class="task"><h3>回扣开场：喷泉的两问</h3><p class="formula">y=−x²+4x=−(x−2)²+4</p>
     <div class="chk"><span>最高</span><input type="text" id="r1"><span>米，落点离喷头</span><input type="text" id="r2"><span>米</span><button onclick="chk3()">验证</button><span class="fb" id="f3"></span></div>
     <button class="reveal-btn" onclick="rv(this)">揭示推导</button><div class="answer">顶点 (2,4) → 最高 <b>4 米</b>；令 y=0 得 x=0 或 4 → 落点离喷头 <b>4 米</b>。</div></div>`,
@@ -276,7 +277,7 @@ const S=[
  {x:78,y:50,icon:'📝',name:'课堂总结',title:'第八站 · 课堂总结',
   story:'快到终点了。停下来，把今天的方法与规律，完整地梳理一遍。',
   body:`<div class="task"><h3>课件 · 课堂小结</h3>
-   <div class="deck" id="deck8"><div class="deck-screen"><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck8_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck8_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck8_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck8_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck8_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck8',-1)">← 上一步</button><span class="deck-page">1 / 5</span><button onclick="deckGo('deck8',1)">下一步 →</button><button onclick="deckFsToggle('deck8')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
+   <div class="deck" id="deck8"><div class="deck-screen"><div class="deck-load" style="display:none">⌛ 课件画面加载中…</div><div class="deck-hi" style="display:none"></div><img src="assets/steps_final/deck8_01.jpg" alt="动画步骤" onclick="zoom(this)" style="display:block"><img src="assets/steps_final/deck8_02.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck8_03.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck8_04.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"><img src="assets/steps_final/deck8_05.jpg" alt="动画步骤" onclick="zoom(this)" style="display:none"></div><div class="deck-ctrl"><button onclick="deckGo('deck8',-1)">← 上一步</button><span class="deck-page">1 / 5</span><button onclick="deckGo('deck8',1)">下一步 →</button><button onclick="deckFsToggle('deck8')">⛶ 全屏</button><span class="cap">点画面可放大</span></div></div>
    <div class="task"><h3>回扣喷泉：两个问题的答案</h3>
     <p class="formula">y=−x²+4x=−(x−2)²+4</p>
     <p>配方 → 顶点 (2,4) → 最高 <b>4 米</b>、落点离喷头 <b>4 米</b>。回顾这条路：<em>一般式 → 配方 → 顶点式 → 顶点与对称轴 → 对称性列表描点 → 图象 → 性质</em>。</p></div>`,
@@ -356,6 +357,11 @@ const DECK_HI = { "deck3": [null, [6.1, 31.9, 60.9, 15.0], [54.8, 43.3, 40.9, 49
 function deckWarm(id){
  const deck=document.getElementById(id); if(!deck) return;
  deck.querySelectorAll('.deck-screen img').forEach(function(im){
+  if(!im._wmon){ im._wmon=1;
+   im.addEventListener('load',function(){
+    if(im.style.display==='block'){ const sc=im.closest('.deck-screen'); if(sc){const ld=sc.querySelector('.deck-load'); if(ld) ld.style.display='none';} }
+   });
+  }
   if(im.decode){ try{ var q=im.decode(); if(q&&q.catch) q.catch(function(){}); }catch(e){} }
  });
 }
@@ -363,26 +369,22 @@ function deckGo(id,delta){
  const arr=DECKS[id]; if(!arr) return;
  let i=deckIdx[id]||0; i=Math.max(0,Math.min(arr.length-1,i+delta)); deckIdx[id]=i;
  const deck=document.getElementById(id); if(!deck) return;
- const imgs=deck.querySelectorAll('.deck-screen img');
  deckWarm(id);
- const doSwap=function(){
-  if(deckIdx[id]!==i) return;
-  imgs.forEach(function(x,k){x.style.display=(k===i?'block':'none')});
-  const hi=deck.querySelector('.deck-hi');
-  if(hi){const r=(DECK_HI[id]||[])[i];
-   if(r){hi.style.left=r[0]+'%';hi.style.top=r[1]+'%';hi.style.width=r[2]+'%';hi.style.height=r[3]+'%';hi.style.display='block';hi.classList.remove('on');void hi.offsetWidth;hi.classList.add('on');}
-   else{hi.style.display='none';hi.classList.remove('on');}}
-  deck.querySelector('.deck-page').textContent=(i+1)+' / '+arr.length;
-  const pptTag=deck.querySelector('.deck-ppt');
-  if(pptTag){const pg=(imgs[i]&&imgs[i].dataset.ppt)||'';
-   if(pg){pptTag.textContent=pg;pptTag.style.display='';pptTag.classList.toggle('tag-p10',pg.indexOf('10')>=0);pptTag.classList.toggle('tag-p9',pg.indexOf('10')<0);}
-   else{pptTag.style.display='none';}}
-  const btns=deck.querySelectorAll('.deck-ctrl button');
-  btns[0].disabled=(i===0); btns[1].disabled=(i===arr.length-1);
- };
- const target=imgs[i];
- if(target&&target.decode&&!target.complete){ target.decode().then(doSwap).catch(doSwap); }
- else{ doSwap(); }
+ const imgs=deck.querySelectorAll('.deck-screen img');
+ imgs.forEach(function(x,k){x.style.display=(k===i?'block':'none')});
+ const hi=deck.querySelector('.deck-hi');
+ if(hi){const r=(DECK_HI[id]||[])[i];
+  if(r){hi.style.left=r[0]+'%';hi.style.top=r[1]+'%';hi.style.width=r[2]+'%';hi.style.height=r[3]+'%';hi.style.display='block';hi.classList.remove('on');void hi.offsetWidth;hi.classList.add('on');}
+  else{hi.style.display='none';hi.classList.remove('on');}}
+ deck.querySelector('.deck-page').textContent=(i+1)+' / '+arr.length;
+ const pptTag=deck.querySelector('.deck-ppt');
+ if(pptTag){const pg=(imgs[i]&&imgs[i].dataset.ppt)||'';
+  if(pg){pptTag.textContent=pg;pptTag.style.display='';pptTag.classList.toggle('tag-p10',pg.indexOf('10')>=0);pptTag.classList.toggle('tag-p9',pg.indexOf('10')<0);}
+  else{pptTag.style.display='none';}}
+ const btns=deck.querySelectorAll('.deck-ctrl button');
+ btns[0].disabled=(i===0); btns[1].disabled=(i===arr.length-1);
+ const ld=deck.querySelector('.deck-load');
+ if(ld){const t=imgs[i];ld.style.display=(t&&!t.complete)?'block':'none';}
 }
 initDecks();
 // 自定义视频全屏切换
