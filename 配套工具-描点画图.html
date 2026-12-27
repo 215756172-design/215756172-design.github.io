@@ -121,6 +121,30 @@
     </style>
 <script type="application/json" id="fx-resource-config" data-fx-resource-runtime="2">{"chatId":"A6CE46F2CEAF50B990F20569153DFF58","env":"online","onlineUrl":"https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/document/H4Yb7o22A9oN643vTwtQCA.html"}</script><script async src="https://www.feixianglaoshi.com/resource-runtime/v2.js" data-fx-resource-runtime="2"></script></head>
 <body class="bg-background min-h-screen">
+    <!-- 返回对称之桥按钮 -->
+    <a id="backBtn" href="index.html?station=4" onclick="return goBackToMap(event)"
+       style="position:fixed;top:16px;left:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;
+              padding:10px 18px;background:#ea580c;color:#fff;font-size:16px;font-weight:700;
+              border-radius:9999px;box-shadow:0 4px 12px rgba(234,88,12,.45);text-decoration:none;
+              cursor:pointer;transition:transform .15s,box-shadow .15s;"
+       onmouseover="this.style.transform='scale(1.06)';this.style.boxShadow='0 6px 16px rgba(234,88,12,.6)'"
+       onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 12px rgba(234,88,12,.45)'">
+        ⟵ 返回对称之桥
+    </a>
+    <script>
+    function goBackToMap(e){
+        var fallback=function(){ location.href='index.html?station=4'; };
+        try{
+            if(window.opener && !window.opener.closed){
+                window.opener.focus();
+                window.close();
+                setTimeout(function(){ try{ if(!window.closed) fallback(); }catch(err){} },300);
+                return false;
+            }
+        }catch(err){}
+        return true;
+    }
+    </script>
     <div class="container mx-auto px-4 py-8 max-w-7xl">
         <!-- 标题区域 -->
         <div class="text-center mb-8">

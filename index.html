@@ -506,6 +506,18 @@ document.getElementById('lightbox').onclick=()=>document.getElementById('lightbo
 document.getElementById('again').onclick=()=>{done=[];cur=0;lsSet('mapDone2','[]');document.getElementById('finale').classList.remove('show');hero.style.display='none';render();toast('重新出发！')};
 document.onkeydown=e=>{if(e.key==='Escape'){document.getElementById('panel').classList.remove('show');document.getElementById('lightbox').classList.remove('show')}};
 render();
+// 支持 index.html?station=N / #station=N：直接进入第 N 站（从画图工具等页面返回时使用）
+(function(){
+  var m=(location.search.match(/station=(\d+)/)||location.hash.match(/station=(\d+)/)||[]);
+  if(m&&m[1]){
+    var si=parseInt(m[1],10);
+    if(si>=0&&si<S.length){
+      document.getElementById('intro').classList.add('hide');
+      if(done.length===0)placeHero(S[si].x,S[si].y);
+      open(si);
+    }
+  }
+})();
 </script>
 </body>
 </html>
